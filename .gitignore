@@ -25,3 +25,4 @@ node_modules
 *.njsproj
 *.sln
 *.sw?
+*.mp4.sb-*

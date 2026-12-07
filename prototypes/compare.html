@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Three portfolio studies — Jonathan Oh</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:clamp(22px,4vw,70px);background:#292925;color:#f1eee5;font:15px/1.45 Helvetica,Arial,sans-serif}
+    main{max-width:1750px;margin:0 auto}
+    header{border-top:1px solid #99978d;padding-top:12px}
+    .label{font:10px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;color:#cecabe}
+    h1{font:400 clamp(38px,5vw,76px)/1 Baskerville,Georgia,serif;letter-spacing:-.05em;margin:28px 0 34px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,32px)}
+    a{color:inherit;text-decoration:none;display:block}
+    a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+    a:hover h2{text-decoration:underline;text-underline-offset:4px}
+    .window{width:100%;aspect-ratio:940/700;background:#f5f2e9;overflow:hidden;position:relative;pointer-events:none}
+    iframe{width:940px;height:700px;border:0;transform-origin:top left;pointer-events:none}
+    .info{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+    h2{font:400 clamp(20px,2.1vw,36px)/1 Baskerville,Georgia,serif;letter-spacing:-.04em;margin:0}
+    .arrow{margin-left:auto;font-size:17px}
+    p{margin:6px 0 0;color:#d4d0c6;font-size:13px;max-width:40ch}
+    @media(max-width:600px){.grid{grid-template-columns:1fr;gap:30px}h1{margin:20px 0 24px}.window{aspect-ratio:940/620}.info{margin-top:10px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="label">Jonathan Oh &nbsp;/&nbsp; Portfolio studies</span><h1>Three ways to say <i>hello.</i></h1></header>
+    <div class="grid">
+      <a href="./?study=field-notes"><div class="window" inert><iframe src="./?study=field-notes&amp;mini" title="Field Notes preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="info"><span class="label">01</span><h2>Field Notes</h2><span class="arrow" aria-hidden="true">↗</span></div><p>A personal introduction with small video footnotes and a slowly spinning orbit.</p></a>
+      <a href="./?study=contact-sheet"><div class="window" inert><iframe src="./?study=contact-sheet&amp;mini" title="Contact Sheet preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="info"><span class="label">02</span><h2>Contact Sheet</h2><span class="arrow" aria-hidden="true">↗</span></div><p>A photographic spread about a garden wagon with an engine.</p></a>
+      <a href="./?study=margin-letter"><div class="window" inert><iframe src="./?study=margin-letter&amp;mini" title="Margin Letter preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="info"><span class="label">03</span><h2>Margin Letter</h2><span class="arrow" aria-hidden="true">↗</span></div><p>A personal note, an oval portrait, and a slowly turning seal.</p></a>
+    </div>
+  </main>
+  <script>
+    for (const frame of document.querySelectorAll('iframe')) {
+      const fit = () => { frame.style.transform = `scale(${frame.parentElement.clientWidth / 940})`; };
+      fit();
+      new ResizeObserver(fit).observe(frame.parentElement);
+    }
+  </script>
+</body>
+</html>
