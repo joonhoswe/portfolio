@@ -115,16 +115,18 @@
   width: min(352px, calc(100vw - 40px), max(244px, calc(min(52dvh, 430px) * var(--photo-ratio, 1))));
   max-height: 86dvh; margin: auto; padding: 0; border: 0; border-radius: 12px;
   background: #fff; color: #171717; box-shadow: 0 12px 48px #1515152b; overscroll-behavior: contain;
-  transition: opacity 210ms ease-out, transform 240ms cubic-bezier(.2,.8,.2,1);
+  transition: opacity 120ms ease-out, transform 160ms cubic-bezier(.16,1,.3,1);
 }
 .gallery-viewer[open] { opacity: 1; transform: none; }
-.gallery-viewer::backdrop { background: rgb(18 18 18 / 48%); transition: opacity 210ms ease-out; }
+.gallery-viewer::backdrop { background: rgb(18 18 18 / 48%); transition: opacity 140ms ease-out; }
 @starting-style {
-  .gallery-viewer[open] { opacity: 0; transform: translateY(9px) scale(.97); }
+  .gallery-viewer[open] { opacity: 0; transform: scale(.95); }
   .gallery-viewer[open]::backdrop { opacity: 0; }
 }
-.gallery-viewer[data-closing] { opacity: 0; transform: translateY(5px) scale(.98); transition-duration: 150ms; transition-timing-function: ease-in; }
-.gallery-viewer[data-closing]::backdrop { opacity: 0; transition-duration: 150ms; }
+.gallery-viewer[data-closing] { opacity: 0; transform: scale(.96); transition-duration: 110ms; transition-timing-function: ease-in; }
+.gallery-viewer[data-closing]::backdrop { opacity: 0; transition-duration: 110ms; }
+/* Keep the reading column in place when the dialog locks page scrolling. */
+html:has(.gallery-viewer) { scrollbar-gutter: stable; }
 html:has(.gallery-viewer[open]) { overflow: hidden; }
 .gallery-post { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .gallery-post strong { font-weight: 600; }
