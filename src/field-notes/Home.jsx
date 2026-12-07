@@ -20,12 +20,11 @@ function FieldHero() {
     <header className="mast"><SiteNav/></header>
     <section className="field-intro" aria-label="About">
       <h1>Hi, I&apos;m Jonathan :)</h1>
-      <p className="intro-copy">I&apos;m currently living out my dream as a Software Engineer at Meta, building Instagram in New York City.</p>
+      <p className="intro-copy">I&apos;m living out my dream as a Software Engineer at Meta, building Instagram in New York City.</p>
       <Orbit/>
       <div className="bio-body">
-        <p>My love for building began with a red notebook filled with childhood inventions: a phone case that would hover upon being dropped, Touch ID for the Mac (the very day the iPhone 5s came out!), and dozens more. My father, a software engineer himself, introduced me to code and, with it, a means of bringing those pages to life.</p>
-        <p>I&apos;ve since built database systems at Carnegie Mellon, written software for surgical robots, and engineered cloud infrastructure for a bank. Yet, it was during my time building WhatsApp at Meta that my curiosity began to extend beyond the intricacies of software to the intricacies of the people using it.</p>
-        <p>I love the consumer product space&apos;s fierce competition, the intersection of engineering, human psychology, and taste, and the meticulous deliberation over seemingly inconsequential design decisions.</p>
+        <p>I studied Information Systems and Computer Science at Carnegie Mellon, where I met some of my closest friends, ate at Mercurio’s too many times to count, and ran my first half-marathon!</p>
+        <p>My experiences in computer science have spanned teaching low-level systems, promoting Cursor, leading software clubs, and having fun at hackathons. Somewhere along the way, I realized that I’m most fulfilled when technical depth meets human relevance. Consumer technology embodies that intersection particularly well. I love the competitive consumer product market, the nuance of user behavior, and the degree to which taste and correct judgment can shape the experience of millions.</p>
         <p>As the barriers to building software disappear, I find myself increasingly drawn to the more human questions of building: what people want, what they have yet to imagine, and what makes a product worthy of a place in their everyday lives.</p>
       </div>
     </section>
