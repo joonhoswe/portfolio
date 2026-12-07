@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import GalleryPost from './GalleryPost';
 import campus from './media/gallery/campus.webp';
 import campusSmall from './media/gallery/campus-small.webp';
 import bridge from './media/gallery/golden-gate.webp';
@@ -12,11 +13,11 @@ import badge from './media/gallery/facebook-wall.webp';
 import badgeSmall from './media/gallery/facebook-wall-small.webp';
 
 const photos = {
-  campus: { src: campus, small: campusSmall, alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
-  bridge: { src: bridge, small: bridgeSmall, alt: 'The Golden Gate Bridge at dusk' },
-  race: { src: race, small: raceSmall, wide: true, alt: 'Five runners with their medals after the Pittsburgh half-marathon' },
-  beach: { src: beach, small: beachSmall, alt: 'Friends gathered on the beach' },
-  badge: { src: badge, small: badgeSmall, alt: 'A Meta badge held up in front of the Facebook Wall' },
+  campus: { src: campus, small: campusSmall, caption: 'Sunset at Gates.', alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
+  bridge: { src: bridge, small: bridgeSmall, caption: 'Golden hour at the Golden Gate.', alt: 'The Golden Gate Bridge at dusk' },
+  race: { src: race, small: raceSmall, wide: true, caption: 'My first half-marathon, Pittsburgh.', alt: 'Five runners with their medals after the Pittsburgh half-marathon' },
+  beach: { src: beach, small: beachSmall, caption: 'A beach day with my closest friends.', alt: 'Friends gathered on the beach' },
+  badge: { src: badge, small: badgeSmall, caption: 'At the Facebook Wall.', alt: 'A Meta badge held up in front of the Facebook Wall' },
 };
 
 function PhotoLink({ children, photo, active, setActive }) {
@@ -70,12 +71,38 @@ export function CollegeMemories() {
 }
 
 export function Gallery() {
+  const [selected, setSelected] = useState(() => {
+    const id = new URLSearchParams(window.location.search).get('photo');
+    return Object.hasOwn(photos, id) ? id : null;
+  });
+  const viewer = useRef(null);
+  useLayoutEffect(() => {
+    if (selected && !viewer.current.open) viewer.current.showModal();
+  }, [selected]);
+
   return <section id="gallery" aria-labelledby="gallery-heading" tabIndex={-1}>
     <h2 id="gallery-heading">Gallery</h2>
     <ul className="gallery-photos">
-      {Object.values(photos).map(({ src, small, alt, wide }) => <li key={src} className={wide ? 'gallery-landscape' : undefined}>
-        <a href={src}><img src={small} srcSet={`${small} 1x, ${src} 2x`} alt={alt} loading="lazy" decoding="async"/></a>
+      {Object.entries(photos).map(([id, photo]) => <li key={id} className={photo.wide ? 'gallery-landscape' : undefined}>
+        <button type="button" aria-haspopup="dialog" aria-label={`Open photo: ${photo.alt}`} onClick={event => {
+          event.currentTarget.focus({ preventScroll: true });
+          setSelected(id);
+        }}>
+          <img src={photo.small} srcSet={`${photo.small} 1x, ${photo.src} 2x`} alt={photo.alt} loading="lazy" decoding="async"/>
+        </button>
       </li>)}
     </ul>
+    <dialog className="gallery-viewer" ref={viewer} aria-label="Gallery post"
+      onClose={() => {
+        setSelected(null);
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('photo')) {
+          url.searchParams.delete('photo');
+          window.history.replaceState(window.history.state, '', url.href);
+        }
+      }}
+      onClick={event => { if (event.target === event.currentTarget) viewer.current.close(); }}>
+      {selected && <GalleryPost key={selected} photoId={selected} photo={photos[selected]} onClose={() => viewer.current.close()}/>}
+    </dialog>
   </section>;
 }
