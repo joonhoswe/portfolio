@@ -19,13 +19,16 @@ function PostList({ posts, recent = false }) {
   const ordered = [...posts].sort((a, b) => timestamp(b) - timestamp(a));
   const entries = recent ? ordered.slice(0, 3) : ordered;
   return <ul className="writing-list">
-    {entries.map(post => <li key={post.id}>
-      <a href={`${recent ? './writing/' : './'}?post=${encodeURIComponent(post.id)}`}>
-        <span className="writing-link-title">{post.title}</span>
-        <span className="meta writing-date">{post.date}</span>
-        {!recent && post.summary && <span className="writing-summary">{post.summary}</span>}
-      </a>
-    </li>)}
+    {entries.map(post => {
+      const preview = post.summary || (!post.content?.length && 'Coming soon');
+      return <li key={post.id}>
+        <a href={`${recent ? './writing/' : './'}?post=${encodeURIComponent(post.id)}`}>
+          <span className="writing-link-title">{post.title}</span>
+          <span className="meta writing-date">{post.date}</span>
+          {!recent && preview && <span className="writing-summary">{preview}</span>}
+        </a>
+      </li>;
+    })}
   </ul>;
 }
 PostList.propTypes = { posts: PropTypes.arrayOf(postShape).isRequired, recent: PropTypes.bool };
@@ -65,7 +68,10 @@ export function WritingPage({ postId, posts = blogs }) {
   const title = isArticle ? post?.title ?? 'Article not found' : 'Writing';
   useEffect(() => { document.title = `${title} — Jonathan Oh`; }, [title]);
   return <div className="paper field-notes"><main className="page writing-page">
-    <SiteNav page={isArticle ? 'article' : 'writing'}/>
+    <header className="writing-header">
+      {isArticle && <a className="writing-back meta" href="./"><span aria-hidden="true">←</span> All writing</a>}
+      <SiteNav page={isArticle ? 'article' : 'writing'}/>
+    </header>
     {post ? <Essay post={post}/> : <>
       <h1>{title}</h1>
       {!isArticle && <PostList posts={posts}/>}

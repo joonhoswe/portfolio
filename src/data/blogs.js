@@ -6,6 +6,12 @@ import beli from '../assets/blog_images/beli.png';
 
 export const blogs = [
   {
+    id: 2,
+    title: "Summer 2026: Bay Area life, hiking, and peak weather",
+    date: "December 7, 2026",
+    content: [],
+  },
+  {
     id: 1,
     title: "Summer 2025: NYC life, APIs, Beli-maxxing",
     date: "March 24, 2026",
