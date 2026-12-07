@@ -27,12 +27,12 @@ function FieldHero() {
     <header className="mast"><SiteNav/></header>
     <section className="field-intro" aria-label="About">
       <h1>Hi, I&apos;m Jonathan :)</h1>
-      <p className="intro-copy">I&apos;m living out my dream as a Software Engineer at Meta, building Instagram in New York City.</p>
+      <p className="intro-copy">I&apos;m currently living out my dream as a Software Engineer at Meta, building Instagram in New York City.</p>
       <Orbit/>
       <div className="bio-body">
         <p>My love for building began with a red notebook filled with childhood inventions: a phone case that would hover upon being dropped, Touch ID for the Mac (the very day the iPhone 5s came out!), and dozens more. My father, a software engineer himself, introduced me to code and, with it, a means of bringing those pages to life.</p>
-        <p>I&apos;ve since built database systems at Carnegie Mellon, written software for surgical robots, and engineered cloud infrastructure for a bank. It was during my time building WhatsApp at Meta that my curiosity began to extend beyond the intricacies of software to the intricacies of the people using it.</p>
-        <p>Having spent much of my life competing, from <SportPreview label="pole vaulting" src={vaultClip} poster={vaultPoster} active={active} setActive={setActive}/> to <SportPreview label="table tennis" src={tennisClip} poster={tennisPoster} active={active} setActive={setActive}/>, I&apos;ve found a new arena in consumer technology. I love its fierce competition, the intersection of engineering, human psychology, and taste, and the meticulous deliberation over seemingly inconsequential design decisions.</p>
+        <p>I&apos;ve since built database systems at Carnegie Mellon, written software for surgical robots, and engineered cloud infrastructure for a bank. Yet, it was during my time building WhatsApp at Meta that my curiosity began to extend beyond the intricacies of software to the intricacies of the people using it.</p>
+        <p>I love the consumer product space&apos;s fierce competition, the intersection of engineering, human psychology, and taste, and the meticulous deliberation over seemingly inconsequential design decisions. Having spent much of my life competing, from <SportPreview label="pole vaulting" src={vaultClip} poster={vaultPoster} active={active} setActive={setActive}/> to <SportPreview label="table tennis" src={tennisClip} poster={tennisPoster} active={active} setActive={setActive}/>, I&apos;ve found a new arena in consumer technology.</p>
         <p>As the barriers to building software disappear, I find myself increasingly drawn to the more human questions of building: what people want, what they have yet to imagine, and what makes a product worthy of a place in their everyday lives.</p>
       </div>
     </section>
