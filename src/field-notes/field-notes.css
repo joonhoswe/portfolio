@@ -1,6 +1,7 @@
 .field-notes {
   --sub: #63645e;
-  background: #f8f8f4;
+  --paper: #f8f8f4;
+  background: var(--paper);
   color: #242621;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -199,7 +200,17 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 .writing-link-title { font-size: 17px; line-height: 1.4; letter-spacing: -.015em; }
 .writing-summary { grid-column: 1; font-size: 15px; line-height: 1.5; color: var(--sub); }
 .writing-header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding-block: 28px clamp(36px, 7vw, 80px); }
-.writing-back { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.writing-reader-nav {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--paper);
+  padding-block: 8px; padding-top: max(8px, env(safe-area-inset-top));
+  margin-bottom: clamp(36px, 7vw, 80px);
+}
+.writing-header .writing-back {
+  color: #242621; font-size: 13px; line-height: 1.5; white-space: nowrap;
+  text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .28em;
+}
+.writing-back:is(:hover, :focus-visible) { text-decoration-line: underline; }
 .writing-page .writing-list a { padding-block: 16px; }
 .field-notes .writing-page { padding-bottom: 64px; }
 .writing-page h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.13; font-weight: 500; letter-spacing: -.04em; margin-bottom: 25px; }
@@ -219,8 +230,10 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .field-notes .page { padding-inline: var(--mobile-gutter); }
   .field-notes .site-nav { align-items: center; gap: clamp(12px, 4vw, 20px); }
   .site-nav a { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; }
-  .writing-header { padding-block-start: 6px; }
-  .writing-back { min-height: 44px; }
+  .writing-header:not(.writing-reader-nav) { padding-block-start: 6px; }
+  .writing-reader-nav { column-gap: 6px; }
+  .writing-reader-nav .site-nav { gap: clamp(6px, 2.5vw, 12px); }
+  .writing-header .writing-back { display: inline-block; padding-block: 12px; }
   .field-notes h2 { font-size: 1.1875rem; }
   .career-strip { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .career-brands { height: 26px; }

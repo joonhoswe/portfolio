@@ -68,8 +68,8 @@ export function WritingPage({ postId, posts = blogs }) {
   const title = isArticle ? post?.title ?? 'Article not found' : 'Writing';
   useEffect(() => { document.title = `${title} — Jonathan Oh`; }, [title]);
   return <div className="paper field-notes"><main className="page writing-page">
-    <header className="writing-header">
-      {isArticle && <a className="writing-back meta" href="./"><span aria-hidden="true">←</span> All writing</a>}
+    <header className={isArticle ? 'writing-header writing-reader-nav' : 'writing-header'}>
+      {isArticle && <a className="writing-back" href="./"><span aria-hidden="true">←</span> All writing</a>}
       <SiteNav page={isArticle ? 'article' : 'writing'}/>
     </header>
     {post ? <Essay post={post}/> : <>
