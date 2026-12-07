@@ -1,12 +1,7 @@
 import CareerStrip from './CareerStrip';
 import { CollegeMemories, Gallery } from './Gallery';
+import SiteNav from './SiteNav';
 import { RecentWriting } from './Writing';
-
-function SiteNav() {
-  return <nav className="site-nav" aria-label="Pages">
-    <a href="./" aria-current="page">Home</a><a href="./writing/">Writing</a>
-  </nav>;
-}
 
 function Orbit() {
   return <svg className="mark orbit" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -25,7 +20,7 @@ function FieldHero() {
       <Orbit/>
       <div className="bio-body">
         <CollegeMemories/>
-        <p>My experiences in computer science have spanned teaching low-level systems, promoting Cursor, leading software clubs, and having fun at hackathons. Somewhere along the way, I realized that I’m most fulfilled when technical depth meets human relevance. Consumer technology embodies that intersection particularly well. I love the competitive consumer product market, the nuance of user behavior, and the degree to which taste and correct judgment can shape the experience of millions.</p>
+        <p>My experiences in computer science have spanned teaching low-level systems, serving as a Cursor ambassador, leading software clubs, and having fun at hackathons. Somewhere along the way, I realized that I’m most fulfilled when technical depth meets human relevance. Consumer technology embodies that intersection particularly well. I love the competitive consumer product market, the nuance of user behavior, and the degree to which taste and correct judgment can shape the experience of millions.</p>
         <p>As the barriers to building software disappear, I find myself increasingly drawn to the more human questions of building: what people want, what they have yet to imagine, and what makes a product worthy of a place in their everyday lives.</p>
       </div>
     </section>

@@ -76,6 +76,11 @@ export function Gallery() {
     return Object.hasOwn(photos, id) ? id : null;
   });
   const viewer = useRef(null);
+  const section = useRef(null);
+  useLayoutEffect(() => {
+    // On a cross-page link the browser may look for the fragment before React mounts.
+    if (window.location.hash === '#gallery') section.current.scrollIntoView();
+  }, []);
   useLayoutEffect(() => {
     if (selected && !viewer.current.open) viewer.current.showModal();
   }, [selected]);
@@ -91,7 +96,7 @@ export function Gallery() {
     });
   }
 
-  return <section id="gallery" aria-labelledby="gallery-heading" tabIndex={-1}>
+  return <section id="gallery" ref={section} aria-labelledby="gallery-heading" tabIndex={-1}>
     <h2 id="gallery-heading">Gallery</h2>
     <ul className="gallery-photos">
       {Object.entries(photos).map(([id, photo]) => <li key={id} className={photo.wide ? 'gallery-landscape' : undefined}>
@@ -104,7 +109,6 @@ export function Gallery() {
       </li>)}
     </ul>
     <dialog className="gallery-viewer" ref={viewer} aria-label="Gallery post"
-      style={selected ? { '--photo-ratio': photos[selected].width / photos[selected].height } : undefined}
       onCancel={event => { event.preventDefault(); dismiss(); }}
       onClose={() => {
         delete viewer.current.dataset.closing;

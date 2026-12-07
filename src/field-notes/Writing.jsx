@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { blogs } from '../data/blogs';
+import SiteNav from './SiteNav';
 
 const postShape = PropTypes.shape({
   id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
@@ -64,10 +65,7 @@ export function WritingPage({ postId, posts = blogs }) {
   const title = isArticle ? post?.title ?? 'Article not found' : 'Writing';
   useEffect(() => { document.title = `${title} — Jonathan Oh`; }, [title]);
   return <div className="paper field-notes"><main className="page writing-page">
-    <nav className="writing-nav meta" aria-label="Writing navigation">
-      <a href="../">Home</a>
-      <a href="./" aria-current={isArticle ? undefined : 'page'}>Writing</a>
-    </nav>
+    <SiteNav page={isArticle ? 'article' : 'writing'}/>
     {post ? <Essay post={post}/> : <>
       <h1>{title}</h1>
       {!isArticle && <PostList posts={posts}/>}
