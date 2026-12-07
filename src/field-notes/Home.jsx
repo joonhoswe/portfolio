@@ -25,7 +25,7 @@ function FieldHero() {
       <div className="bio-body">
         <p>My love for building began with a red notebook filled with childhood inventions: a phone case that would hover upon being dropped, Touch ID for the Mac (the very day the iPhone 5s came out!), and dozens more. My father, a software engineer himself, introduced me to code and, with it, a means of bringing those pages to life.</p>
         <p>I&apos;ve since built database systems at Carnegie Mellon, written software for surgical robots, and engineered cloud infrastructure for a bank. Yet, it was during my time building WhatsApp at Meta that my curiosity began to extend beyond the intricacies of software to the intricacies of the people using it.</p>
-        <p>I love the consumer product space&apos;s fierce competition, the intersection of engineering, human psychology, and taste, and the meticulous deliberation over seemingly inconsequential design decisions.</p>
+        <p>I love the fierce competition in consumer products and the thought that goes into design choices most people barely notice. That&apos;s where engineering, human psychology, and taste meet.</p>
         <p>As the barriers to building software disappear, I find myself increasingly drawn to the more human questions of building: what people want, what they have yet to imagine, and what makes a product worthy of a place in their everyday lives.</p>
       </div>
     </section>
