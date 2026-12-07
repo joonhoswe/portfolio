@@ -23,6 +23,7 @@ const photos = {
 function PhotoLink({ children, photo, active, setActive }) {
   const anchor = useRef(null);
   const bubble = useRef(null);
+  const firstTouch = useRef(false);
   const open = active === photo;
   const close = () => setActive(current => current === photo ? null : current);
 
@@ -37,25 +38,40 @@ function PhotoLink({ children, photo, active, setActive }) {
       popup.dataset.below = String(term.top < popup.offsetHeight + 10);
     };
     const dismiss = e => { if (e.key === 'Escape') setActive(null); };
+    const dismissOutside = e => { if (!anchor.current.contains(e.target)) setActive(null); };
     position();
     window.addEventListener('resize', position);
     window.addEventListener('scroll', position, true);
     document.addEventListener('keydown', dismiss);
+    document.addEventListener('pointerdown', dismissOutside, true);
     return () => {
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
       document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('pointerdown', dismissOutside, true);
     };
   }, [open, setActive]);
 
   return <a className="gallery-term" href="#gallery" ref={anchor}
     onPointerEnter={e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') setActive(photo); }}
-    onPointerLeave={close}
+    onPointerLeave={e => { if (e.pointerType !== 'touch') close(); }}
+    onPointerDown={e => { firstTouch.current = e.pointerType === 'touch' && !open; }}
+    onPointerCancel={() => { firstTouch.current = false; }}
     onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setActive(photo); }}
-    onBlur={close} onClick={close}>
+    onBlur={close} onClick={e => {
+      // Act on click, not touch-down: scrolling across a word must not open it.
+      if (firstTouch.current && e.detail !== 0) {
+        e.preventDefault();
+        setActive(photo);
+      } else {
+        close();
+      }
+      firstTouch.current = false;
+    }}>
     {children}
     {open && <span className="gallery-preview" ref={bubble} data-photo={photo} aria-hidden="true">
       <img src={photos[photo].small} alt=""/>
+      <span className="gallery-preview-hint">View gallery →</span>
     </span>}
   </a>;
 }
