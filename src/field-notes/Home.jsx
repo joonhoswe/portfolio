@@ -36,7 +36,7 @@ export default function Home() {
   return <div className="paper field-notes"><main className="page">
     <FieldHero/>
     <div className="sections">
-      <section id="work" aria-label="Experience"><CareerStrip teamLabels/></section>
+      <section id="work" aria-label="Experience and education"><CareerStrip teamLabels/></section>
       {/* <Projects/> — kept off the homepage for now. */}
       <RecentWriting/>
     </div>
