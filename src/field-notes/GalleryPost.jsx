@@ -4,14 +4,14 @@ import portrait from '../assets/portrait-favicon.png';
 
 const paths = {
   heart: 'M20.5 4.8a5.2 5.2 0 0 0-7.4 0L12 6l-1.1-1.2a5.2 5.2 0 0 0-7.4 7.4L12 21l8.5-8.8a5.2 5.2 0 0 0 0-7.4Z',
-  comment: 'M21 11.6a8.8 8.8 0 0 1-12.8 7.8L3 21l1.5-5A8.8 8.8 0 1 1 21 11.6Z',
+  comment: 'M21.5 11.6a9.3 9.3 0 0 1-1.3 4.7l1.4 5.2-5.3-1.4A9.4 9.4 0 1 1 21.5 11.6Z',
   share: 'm2.5 4 19-1.2-6.1 18.4-4.2-8.5L2.5 4Zm8.7 8.7L21.5 2.8',
   bookmark: 'M6 3.5h12v17L12 16l-6 4.5z',
   close: 'm6 6 12 12M18 6 6 18',
 };
 
 function Icon({ name }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={paths[name]}/>
   </svg>;
 }
@@ -33,6 +33,7 @@ export default function GalleryPost({ photoId, photo, onClose }) {
   const [draft, setDraft] = useState('');
   const [notice, setNotice] = useState('');
   const [shareLink, setShareLink] = useState('');
+  const [heartBurst, setHeartBurst] = useState(0);
   const input = useRef(null);
   useEffect(() => { if (showComments) input.current?.focus(); }, [showComments]);
   function update(changes) {
@@ -56,11 +57,20 @@ export default function GalleryPost({ photoId, photo, onClose }) {
   }
   return <article className="gallery-post">
     <header className="post-header">
-      <img src={portrait} width="26" height="26" alt=""/>
-      <strong>Jonathan</strong>
+      <img src={portrait} width="32" height="32" alt=""/>
+      <div className="post-byline">
+        <strong>joonhoswe</strong>
+        {photo.location && <span>{photo.location}</span>}
+      </div>
       <button type="button" className="post-close" aria-label="Close photo" onClick={onClose}><Icon name="close"/></button>
     </header>
-    <img className="post-photo" src={photo.src} alt={photo.alt}/>
+    <div className="post-media" onDoubleClick={() => {
+      if (!activity.liked) update({ liked: true });
+      setHeartBurst(n => n + 1);
+    }}>
+      <img className="post-photo" src={photo.src} width={photo.width} height={photo.height} alt={photo.alt}/>
+      {heartBurst > 0 && <span key={heartBurst} className="post-heart-burst" aria-hidden="true" onAnimationEnd={() => setHeartBurst(0)}><Icon name="heart"/></span>}
+    </div>
     <div className="post-details">
       <div className="post-actions">
         <button type="button" aria-label="Like photo" aria-pressed={activity.liked} onClick={() => update({ liked: !activity.liked })}><Icon name="heart"/></button>
@@ -68,7 +78,10 @@ export default function GalleryPost({ photoId, photo, onClose }) {
         <button type="button" aria-label="Share photo" onClick={share}><Icon name="share"/></button>
         <button type="button" className="post-bookmark" aria-label="Bookmark photo" aria-pressed={activity.bookmarked} onClick={() => update({ bookmarked: !activity.bookmarked })}><Icon name="bookmark"/></button>
       </div>
-      <p className="post-caption"><strong>Jonathan</strong> {photo.caption}</p>
+      <p className="post-caption"><strong>joonhoswe</strong> {photo.caption}</p>
+      {!showComments && <button className="post-comment-prompt" type="button" onClick={() => setShowComments(true)}>
+        {activity.comments.length ? `View ${activity.comments.length} comment${activity.comments.length === 1 ? '' : 's'}` : 'Add a comment…'}
+      </button>}
       <span className="post-notice" role="status">{notice}</span>
       {shareLink && <input className="post-share-url" aria-label="Photo link to copy" readOnly value={shareLink} onFocus={e => e.currentTarget.select()}/>}
       {showComments && <div className="post-comments">
@@ -90,5 +103,8 @@ export default function GalleryPost({ photoId, photo, onClose }) {
 }
 GalleryPost.propTypes = {
   photoId: PropTypes.string.isRequired, onClose: PropTypes.func.isRequired,
-  photo: PropTypes.shape({ src: PropTypes.string.isRequired, alt: PropTypes.string.isRequired, caption: PropTypes.string.isRequired }).isRequired,
+  photo: PropTypes.shape({
+    src: PropTypes.string.isRequired, alt: PropTypes.string.isRequired, caption: PropTypes.string.isRequired,
+    width: PropTypes.number.isRequired, height: PropTypes.number.isRequired, location: PropTypes.string,
+  }).isRequired,
 };

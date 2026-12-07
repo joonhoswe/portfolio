@@ -13,11 +13,11 @@ import badge from './media/gallery/facebook-wall.webp';
 import badgeSmall from './media/gallery/facebook-wall-small.webp';
 
 const photos = {
-  campus: { src: campus, small: campusSmall, caption: 'Sunset at Gates.', alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
-  bridge: { src: bridge, small: bridgeSmall, caption: 'Golden hour at the Golden Gate.', alt: 'The Golden Gate Bridge at dusk' },
-  race: { src: race, small: raceSmall, wide: true, caption: 'My first half-marathon, Pittsburgh.', alt: 'Five runners with their medals after the Pittsburgh half-marathon' },
-  beach: { src: beach, small: beachSmall, caption: 'A beach day with my closest friends.', alt: 'Friends gathered on the beach' },
-  badge: { src: badge, small: badgeSmall, caption: 'At the Facebook Wall.', alt: 'A Meta badge held up in front of the Facebook Wall' },
+  campus: { src: campus, small: campusSmall, width: 768, height: 1024, location: 'Carnegie Mellon University', caption: 'Sunset at Gates.', alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
+  bridge: { src: bridge, small: bridgeSmall, width: 768, height: 1024, location: 'Golden Gate Bridge', caption: 'Golden hour at the Golden Gate.', alt: 'The Golden Gate Bridge at dusk' },
+  race: { src: race, small: raceSmall, width: 1024, height: 684, wide: true, location: 'Pittsburgh', caption: 'My first half-marathon, Pittsburgh.', alt: 'Five runners with their medals after the Pittsburgh half-marathon' },
+  beach: { src: beach, small: beachSmall, width: 560, height: 932, caption: 'A beach day with my closest friends.', alt: 'Friends gathered on the beach' },
+  badge: { src: badge, small: badgeSmall, width: 767, height: 1024, location: 'Meta', caption: 'At the Facebook Wall.', alt: 'A Meta badge held up in front of the Facebook Wall' },
 };
 
 function PhotoLink({ children, photo, active, setActive }) {
@@ -80,6 +80,17 @@ export function Gallery() {
     if (selected && !viewer.current.open) viewer.current.showModal();
   }, [selected]);
 
+  function dismiss() {
+    const dialog = viewer.current;
+    if (!dialog.open || dialog.dataset.closing) return;
+    dialog.dataset.closing = 'true';
+    // Let the CSS transition reverse from its current point, even mid-entrance.
+    // With reduced motion there are no transitions and the dialog closes immediately.
+    Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)).then(() => {
+      if (dialog.open) dialog.close();
+    });
+  }
+
   return <section id="gallery" aria-labelledby="gallery-heading" tabIndex={-1}>
     <h2 id="gallery-heading">Gallery</h2>
     <ul className="gallery-photos">
@@ -93,7 +104,10 @@ export function Gallery() {
       </li>)}
     </ul>
     <dialog className="gallery-viewer" ref={viewer} aria-label="Gallery post"
+      style={selected ? { '--photo-ratio': photos[selected].width / photos[selected].height } : undefined}
+      onCancel={event => { event.preventDefault(); dismiss(); }}
       onClose={() => {
+        delete viewer.current.dataset.closing;
         setSelected(null);
         const url = new URL(window.location.href);
         if (url.searchParams.has('photo')) {
@@ -101,8 +115,8 @@ export function Gallery() {
           window.history.replaceState(window.history.state, '', url.href);
         }
       }}
-      onClick={event => { if (event.target === event.currentTarget) viewer.current.close(); }}>
-      {selected && <GalleryPost key={selected} photoId={selected} photo={photos[selected]} onClose={() => viewer.current.close()}/>}
+      onClick={event => { if (event.target === event.currentTarget) dismiss(); }}>
+      {selected && <GalleryPost key={selected} photoId={selected} photo={photos[selected]} onClose={dismiss}/>}
     </dialog>
   </section>;
 }

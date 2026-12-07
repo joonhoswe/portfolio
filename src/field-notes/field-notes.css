@@ -111,24 +111,52 @@
 .gallery-photos .gallery-landscape { grid-column: span 2; aspect-ratio: auto; }
 .gallery-photos button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .gallery-photos img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
-.gallery-viewer { width: min(340px, calc(100vw - 48px)); max-height: 84dvh; margin: auto; padding: 0; border: 0; border-radius: 12px; background: #fdfdfb; color: #242621; box-shadow: 0 10px 48px #20231c33; overscroll-behavior: contain; }
-.gallery-viewer::backdrop { background: rgb(26 28 24 / 42%); }
+.gallery-viewer {
+  width: min(352px, calc(100vw - 40px), max(244px, calc(min(52dvh, 430px) * var(--photo-ratio, 1))));
+  max-height: 86dvh; margin: auto; padding: 0; border: 0; border-radius: 12px;
+  background: #fff; color: #171717; box-shadow: 0 12px 48px #1515152b; overscroll-behavior: contain;
+  transition: opacity 210ms ease-out, transform 240ms cubic-bezier(.2,.8,.2,1);
+}
+.gallery-viewer[open] { opacity: 1; transform: none; }
+.gallery-viewer::backdrop { background: rgb(18 18 18 / 48%); transition: opacity 210ms ease-out; }
+@starting-style {
+  .gallery-viewer[open] { opacity: 0; transform: translateY(9px) scale(.97); }
+  .gallery-viewer[open]::backdrop { opacity: 0; }
+}
+.gallery-viewer[data-closing] { opacity: 0; transform: translateY(5px) scale(.98); transition-duration: 150ms; transition-timing-function: ease-in; }
+.gallery-viewer[data-closing]::backdrop { opacity: 0; transition-duration: 150ms; }
 html:has(.gallery-viewer[open]) { overflow: hidden; }
-.gallery-post { font-size: 13px; line-height: 1.45; }
+.gallery-post { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .gallery-post strong { font-weight: 600; }
 .post-header, .post-actions { display: flex; align-items: center; }
-.post-header { padding: 3px 6px 3px 14px; gap: 8px; }
-.post-header img { border-radius: 50%; }
+.post-header { min-height: 54px; padding: 4px 6px 4px 12px; gap: 9px; }
+.post-header img { border-radius: 50%; object-fit: cover; }
+.post-byline { display: grid; gap: 1px; line-height: 1.25; }
+.post-byline span { font-size: 11px; }
 .gallery-post button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .post-header button, .post-actions button { padding: 0; display: grid; place-items: center; width: 40px; height: 44px; }
 .post-close, .post-bookmark { margin-left: auto; }
 .post-close svg { width: 17px; }
-.post-photo { display: block; width: 100%; height: auto; max-height: min(46dvh, 360px); object-fit: contain; background: #f2f2ef; }
-.post-details { padding: 0 14px 14px; }
+.post-media { position: relative; touch-action: manipulation; }
+.post-photo { display: block; width: 100%; height: auto; max-height: 54dvh; object-fit: contain; background: #fafafa; }
+.post-details { padding: 0 12px 10px; }
 .post-actions { margin-inline: -8px; }
-.post-actions svg { width: 21px; }
+.post-actions svg { width: 24px; }
 .post-actions [aria-pressed="true"] svg { fill: currentColor; }
+.post-actions [aria-label="Like photo"][aria-pressed="true"] { color: #ff3040; }
+.post-actions button:active svg { transform: scale(.92); }
+.post-heart-burst { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: post-heart 620ms ease-out both; }
+.post-heart-burst svg { width: 64px; fill: white; stroke: white; filter: drop-shadow(0 2px 6px #0003); }
+@keyframes post-heart {
+  0% { opacity: 0; transform: scale(.72); } 25% { opacity: 1; transform: scale(1.05); }
+  45%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-viewer, .gallery-viewer::backdrop { transition: none; }
+  .post-heart-burst { display: none; animation: none; }
+}
 .post-caption strong, .post-comment strong { margin-right: .25em; }
+.gallery-post .post-comment-prompt { color: #737373; font-size: 13px; padding: 5px 0; }
 .post-notice:not(:empty), .post-comments > p:first-child { display: block; margin-top: 10px; font-size: 12px; color: var(--sub); }
 .post-comments .post-comment { margin-top: 6px; overflow-wrap: anywhere; }
 .post-comments form { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
