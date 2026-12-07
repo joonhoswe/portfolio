@@ -32,9 +32,9 @@
   line-height: 1.12;
   letter-spacing: -.042em;
 }
+.field-intro :is(.intro-copy, .bio-body) { color: #484b45; }
 .field-intro .intro-copy {
   grid-area: 2 / 1;
-  color: var(--sub);
   max-width: 44ch;
   font-size: 16px;
   line-height: 1.6;
@@ -44,7 +44,6 @@
   grid-column: 1 / -1;
   max-width: 65ch;
   margin-top: 12px;
-  color: #484b45;
   font-size: 16px;
   line-height: 1.65;
 }
