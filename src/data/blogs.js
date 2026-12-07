@@ -9,6 +9,7 @@ export const blogs = [
     id: 2,
     title: "Summer 2026: Bay Area life, hiking, and peak weather",
     date: "December 7, 2026",
+    summary: "Coming soon",
     content: [],
   },
   {
