@@ -13,7 +13,7 @@ export const blogs = [
   },
   {
     id: 1,
-    title: "Summer 2025: NYC life, APIs, Beli-maxxing",
+    title: "Summer 2025: NYC life, APIs, and Beli-maxxing",
     date: "March 24, 2026",
     summary: "Reflecting on my summer in New York",
     content: [
