@@ -3,10 +3,7 @@ import vaultClip from './media/pole-vaulting.mp4';
 import tennisClip from './media/table-tennis.mp4';
 import vaultPoster from './media/pole-vaulting.jpg';
 import tennisPoster from './media/table-tennis.jpg';
-import metaMark from './media/meta-mark.png';
-import awsMark from './media/aws-mark.png';
-import wellsFargoMark from './media/wells-fargo-mark.png';
-import jjMark from './media/jj-mark.png';
+import CareerStrip from './CareerStrip';
 import SportPreview from './SportPreview';
 import { RecentWriting } from './Writing';
 
@@ -42,27 +39,11 @@ function FieldHero() {
   </>;
 }
 
-function Experience() {
-  return <section id="work" aria-label="Experience" className="employers">
-    <h2>Currently</h2>
-    <div className="current-job">
-      <div className="meta-brand"><img src={metaMark} alt=""/><span>Meta</span></div>
-      <div className="current-title">Software Engineer<span>Instagram</span></div>
-    </div>
-    <h2>Previously</h2>
-    <ul className="past-employers">
-      <li><img src={awsMark} alt="AWS"/></li>
-      <li><img src={wellsFargoMark} alt="Wells Fargo"/></li>
-      <li><img src={jjMark} alt="Johnson &amp; Johnson"/></li>
-    </ul>
-  </section>;
-}
-
 export default function Home() {
   return <div className="paper field-notes"><main className="page">
     <FieldHero/>
     <div className="sections">
-      <Experience/>
+      <section id="work" aria-label="Experience"><CareerStrip teamLabels/></section>
       {/* <Projects/> — kept off the homepage for now. */}
       <RecentWriting/>
     </div>
