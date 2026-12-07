@@ -13,11 +13,11 @@ import badge from './media/gallery/facebook-wall.webp';
 import badgeSmall from './media/gallery/facebook-wall-small.webp';
 
 const photos = {
-  campus: { src: campus, small: campusSmall, width: 768, height: 1024, location: 'Carnegie Mellon University', caption: 'go to office hours :)', alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
+  badge: { src: badge, small: badgeSmall, width: 767, height: 1024, location: 'Meta', caption: '#FDOW', alt: 'A Meta badge held up in front of the Facebook Wall' },
   bridge: { src: bridge, small: bridgeSmall, width: 768, height: 1024, location: 'Golden Gate Bridge', caption: 'fall break trip to SF which made me set my heart on interning here that summer', alt: 'The Golden Gate Bridge at dusk' },
   race: { src: race, small: raceSmall, width: 1024, height: 684, wide: true, location: 'Pittsburgh', caption: 'goal of sub-2 hours, finished in 1:53:06! Shoutout the best training partners ever :)', alt: 'Five runners with their medals after the Pittsburgh half-marathon' },
   beach: { src: beach, small: beachSmall, width: 560, height: 932, caption: 'if you like pina coladas 🎶', alt: 'Friends gathered on the beach' },
-  badge: { src: badge, small: badgeSmall, width: 767, height: 1024, location: 'Meta', caption: '#FDOW', alt: 'A Meta badge held up in front of the Facebook Wall' },
+  campus: { src: campus, small: campusSmall, width: 768, height: 1024, location: 'Carnegie Mellon University', caption: 'go to office hours :)', alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
 };
 
 function PhotoLink({ children, photo, active, setActive }) {
