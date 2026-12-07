@@ -1,4 +1,5 @@
 import CareerStrip from './CareerStrip';
+import { CollegeMemories, Gallery } from './Gallery';
 import { RecentWriting } from './Writing';
 
 function SiteNav() {
@@ -23,7 +24,7 @@ function FieldHero() {
       <p className="intro-copy">I&apos;m living out my dream as a Software Engineer at Meta, building Instagram in New York City.</p>
       <Orbit/>
       <div className="bio-body">
-        <p>I studied Information Systems and Computer Science at Carnegie Mellon, where I met some of my closest friends, ate at Mercurio’s too many times to count, and ran my first half-marathon!</p>
+        <CollegeMemories/>
         <p>My experiences in computer science have spanned teaching low-level systems, promoting Cursor, leading software clubs, and having fun at hackathons. Somewhere along the way, I realized that I’m most fulfilled when technical depth meets human relevance. Consumer technology embodies that intersection particularly well. I love the competitive consumer product market, the nuance of user behavior, and the degree to which taste and correct judgment can shape the experience of millions.</p>
         <p>As the barriers to building software disappear, I find myself increasingly drawn to the more human questions of building: what people want, what they have yet to imagine, and what makes a product worthy of a place in their everyday lives.</p>
       </div>
@@ -38,6 +39,7 @@ export default function Home() {
       <section id="work" aria-label="Experience and education"><CareerStrip teamLabels/></section>
       {/* <Projects/> — kept off the homepage for now. */}
       <RecentWriting/>
+      <Gallery/>
     </div>
     <footer className="meta"><a href="#root">Back to top ↑</a></footer>
   </main></div>;

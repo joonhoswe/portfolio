@@ -1,0 +1,81 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
+import campus from './media/gallery/campus.webp';
+import campusSmall from './media/gallery/campus-small.webp';
+import bridge from './media/gallery/golden-gate.webp';
+import bridgeSmall from './media/gallery/golden-gate-small.webp';
+import race from './media/gallery/finish-line.webp';
+import raceSmall from './media/gallery/finish-line-small.webp';
+import beach from './media/gallery/beach.webp';
+import beachSmall from './media/gallery/beach-small.webp';
+import badge from './media/gallery/facebook-wall.webp';
+import badgeSmall from './media/gallery/facebook-wall-small.webp';
+
+const photos = {
+  campus: { src: campus, small: campusSmall, alt: 'The walkway to the Gates Center at Carnegie Mellon at sunset' },
+  bridge: { src: bridge, small: bridgeSmall, alt: 'The Golden Gate Bridge at dusk' },
+  race: { src: race, small: raceSmall, wide: true, alt: 'Five runners with their medals after the Pittsburgh half-marathon' },
+  beach: { src: beach, small: beachSmall, alt: 'Friends gathered on the beach' },
+  badge: { src: badge, small: badgeSmall, alt: 'A Meta badge held up in front of the Facebook Wall' },
+};
+
+function PhotoLink({ children, photo, active, setActive }) {
+  const anchor = useRef(null);
+  const bubble = useRef(null);
+  const open = active === photo;
+  const close = () => setActive(current => current === photo ? null : current);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const position = () => {
+      const term = anchor.current.getBoundingClientRect();
+      const popup = bubble.current;
+      const width = popup.offsetWidth;
+      const left = Math.max(8, Math.min(term.left + (term.width - width) / 2, document.documentElement.clientWidth - width - 8));
+      popup.style.left = `${left - term.left}px`;
+      popup.dataset.below = String(term.top < popup.offsetHeight + 10);
+    };
+    const dismiss = e => { if (e.key === 'Escape') setActive(null); };
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    document.addEventListener('keydown', dismiss);
+    return () => {
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+      document.removeEventListener('keydown', dismiss);
+    };
+  }, [open, setActive]);
+
+  return <a className="gallery-term" href="#gallery" ref={anchor}
+    onPointerEnter={e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') setActive(photo); }}
+    onPointerLeave={close}
+    onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setActive(photo); }}
+    onBlur={close} onClick={close}>
+    {children}
+    {open && <span className="gallery-preview" ref={bubble} data-photo={photo} aria-hidden="true">
+      <img src={photos[photo].small} alt=""/>
+    </span>}
+  </a>;
+}
+PhotoLink.propTypes = {
+  children: PropTypes.string.isRequired, photo: PropTypes.oneOf(Object.keys(photos)).isRequired,
+  active: PropTypes.string, setActive: PropTypes.func.isRequired,
+};
+
+export function CollegeMemories() {
+  const [active, setActive] = useState(null);
+  const link = (photo, label) => <PhotoLink photo={photo} active={active} setActive={setActive}>{label}</PhotoLink>;
+  return <p>I studied Information Systems and Computer Science at {link('campus', 'Carnegie Mellon')}, where I met some of my {link('beach', 'closest friends')}, ate at Mercurio’s too many times to count, and ran my first {link('race', 'half-marathon')}!</p>;
+}
+
+export function Gallery() {
+  return <section id="gallery" aria-labelledby="gallery-heading" tabIndex={-1}>
+    <h2 id="gallery-heading">Gallery</h2>
+    <ul className="gallery-photos">
+      {Object.values(photos).map(({ src, small, alt, wide }) => <li key={src} className={wide ? 'gallery-landscape' : undefined}>
+        <a href={src}><img src={small} srcSet={`${small} 1x, ${src} 2x`} alt={alt} loading="lazy" decoding="async"/></a>
+      </li>)}
+    </ul>
+  </section>;
+}
